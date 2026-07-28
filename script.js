@@ -1,4 +1,4 @@
-const API = "https://your-backend.onrender.com/animals";
+const API = "https://backend-list-7emy.onrender.com/animals";
 loadAnimals();
 
 async function loadAnimals(){
