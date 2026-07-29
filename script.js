@@ -1,69 +1,64 @@
 const API = "https://backend-list-7emy.onrender.com/animals";
+const TOKEN = "Bearer YOUR_API_TOKEN";
+
 loadAnimals();
 
-async function loadAnimals(){
+async function loadAnimals() {
 
-    const response = await fetch(API);
+    const response = await fetch(API, {
+        headers: {
+            Authorization: TOKEN
+        }
+    });
+
     const data = await response.json();
 
     display(data.animals);
 
 }
 
-function display(list){
+function display(list) {
 
-    const table=document.getElementById("animalTable");
+    const table = document.getElementById("animalTable");
 
-    table.innerHTML="";
+    table.innerHTML = "";
 
-    list.forEach(animal=>{
+    list.forEach(animal => {
 
-        table.innerHTML+=`
-
+        table.innerHTML += `
         <tr>
-
-        <td>${animal.id}</td>
-        <td>${animal.name}</td>
-        <td>${animal.numLegs}</td>
-
-        <td>
-
-        <button onclick="editAnimal(${animal.id})">Edit</button>
-
-        <button onclick="deleteAnimal(${animal.id})">Delete</button>
-
-        </td>
-
+            <td>${animal.id}</td>
+            <td>${animal.name}</td>
+            <td>${animal.numLegs}</td>
+            <td>
+                <button onclick="editAnimal(${animal.id})">Edit</button>
+                <button onclick="deleteAnimal(${animal.id})">Delete</button>
+            </td>
         </tr>
-
         `;
 
     });
 
 }
 
-async function addAnimal(){
+async function addAnimal() {
 
-    const name=document.getElementById("name").value;
+    const name = document.getElementById("name").value;
+    const numLegs = document.getElementById("legs").value;
 
-    const numLegs=document.getElementById("legs").value;
-
-    const response=await fetch(API,{
-
-        method:"POST",
-
-        headers:{
-            "Content-Type":"application/json"
+    const response = await fetch(API, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: TOKEN
         },
-
-        body:JSON.stringify({
+        body: JSON.stringify({
             name,
-            numLegs:Number(numLegs)
+            numLegs: Number(numLegs)
         })
-
     });
 
-    const data=await response.json();
+    const data = await response.json();
 
     alert(data.message);
 
@@ -71,72 +66,77 @@ async function addAnimal(){
 
 }
 
-async function searchById(){
+async function searchById() {
 
-    const id=document.getElementById("searchId").value;
+    const id = document.getElementById("searchId").value;
 
-    const response=await fetch(API+"/"+id);
+    const response = await fetch(API + "/" + id, {
+        headers: {
+            Authorization: TOKEN
+        }
+    });
 
-    const data=await response.json();
+    const data = await response.json();
 
-    if(data.id){
-
+    if (data.id) {
         display([data]);
-
-    }else{
-
+    } else {
         alert(data.message);
-
     }
 
 }
 
-async function filterLegs(){
+async function filterLegs() {
 
-    const legs=document.getElementById("filterLegs").value;
+    const legs = document.getElementById("filterLegs").value;
 
-    const response=await fetch(API+"?numLegs="+legs);
+    const response = await fetch(API + "?numLegs=" + legs, {
+        headers: {
+            Authorization: TOKEN
+        }
+    });
 
-    const data=await response.json();
+    const data = await response.json();
 
     display(data.animals);
 
 }
 
-async function deleteAnimal(id){
+async function deleteAnimal(id) {
 
-    if(!confirm("Delete animal?")) return;
+    if (!confirm("Delete animal?")) return;
 
-    await fetch(API+"/"+id,{
-        method:"DELETE"
+    await fetch(API + "/" + id, {
+        method: "DELETE",
+        headers: {
+            Authorization: TOKEN
+        }
     });
 
     loadAnimals();
 
 }
 
-async function editAnimal(id){
+async function editAnimal(id) {
 
-    const name=prompt("New Name");
+    const name = prompt("New Name");
 
-    const legs=prompt("Number of Legs");
+    if (name === null) return;
 
-    await fetch(API+"/"+id,{
+    const legs = prompt("Number of Legs");
 
-        method:"PUT",
+    if (legs === null) return;
 
-        headers:{
-            "Content-Type":"application/json"
+    await fetch(API + "/" + id, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: TOKEN
         },
-
-        body:JSON.stringify({
-
-            name:name,
-
-            numLegs:Number(legs)
-
+        body: JSON.stringify({
+            name,
+            numLegs: Number(legs)
         })
-
     });
 
     loadAnimals();
