@@ -1,61 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animal Management</title>
-    <link rel="stylesheet" href="style.css">
+
+<title>Animal System</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
+
+
 <body>
 
-<h1>🐾 Animal Management System</h1>
 
-<div class="card">
-    <h2>Add Animal</h2>
+<div class="box">
 
-    <input type="text" id="name" placeholder="Animal Name">
-    <input type="number" id="legs" placeholder="Number of Legs">
-    <button onclick="addAnimal()">Add Animal</button>
+
+<h1>
+Animal Management
+</h1>
+
+
+<button onclick="logout()">
+Logout
+</button>
+
+
+
+<h3>Add Animal</h3>
+
+
+<input id="name" placeholder="Animal name">
+
+
+<input id="legs" placeholder="Number of legs">
+
+
+<button onclick="addAnimal()">
+Add
+</button>
+
+
+
+<hr>
+
+
+<h3>Update Animal</h3>
+
+
+<input id="editId" type="hidden">
+
+
+<input id="editName" placeholder="Animal name">
+
+
+<input id="editLegs" placeholder="Number of legs">
+
+
+<button onclick="updateAnimal()">
+Update
+</button>
+
+
+
+<hr>
+
+
+<h3>Animals</h3>
+
+
+<table border="1">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Legs</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody id="list">
+
+</tbody>
+
+
+</table>
+
+
+
 </div>
 
-<div class="card">
 
-    <h2>Search</h2>
 
-    <input type="number" id="searchId" placeholder="Search by ID">
-    <button onclick="searchById()">Search ID</button>
+<script src="js/app.js"></script>
 
-    <br><br>
-
-    <input type="number" id="filterLegs" placeholder="Filter by Legs">
-    <button onclick="filterLegs()">Filter</button>
-
-    <button onclick="loadAnimals()">Show All</button>
-
-</div>
-
-<div class="card">
-
-    <h2>Animals</h2>
-
-    <table>
-
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Legs</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-
-        <tbody id="animalTable"></tbody>
-
-    </table>
-
-</div>
-
-<script src="script.js"></script>
 
 </body>
+
 </html>
