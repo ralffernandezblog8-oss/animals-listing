@@ -1,9 +1,7 @@
-const API =
-"https://backend-list-7emy.onrender.com";
+const API = "https://backend-list-7emy.onrender.com";
 
 
-const token =
-localStorage.getItem("token");
+const token = localStorage.getItem("token");
 
 
 if(!token){
@@ -14,69 +12,92 @@ if(!token){
 
 
 
+// LOAD ANIMALS
 async function loadAnimals(){
 
-    const response = await fetch(
-        `${API}/animals`,
-        {
-            headers:{
-                Authorization:
-                `Bearer ${token}`
+    try{
+
+        const response = await fetch(
+            `${API}/animals`,
+            {
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
             }
+        );
+
+
+        if(response.status === 401){
+
+            logout();
+            return;
+
         }
-    );
 
 
-    const data = await response.json();
+        const data = await response.json();
 
 
-    let html="";
+        let html = "";
 
 
-    data.animals.forEach(a=>{
+        data.animals.forEach(a=>{
 
-        html += `
+            html += `
 
-        <tr>
+            <tr>
 
-        <td>${a.id}</td>
+                <td>${a.id}</td>
 
-        <td>${a.name}</td>
+                <td>${a.name}</td>
 
-        <td>${a.numLegs}</td>
-
-
-        <td>
-
-        <button onclick="editAnimal(
-            ${a.id},
-            '${a.name}',
-            ${a.numLegs}
-        )">
-        Edit
-        </button>
+                <td>${a.numLegs}</td>
 
 
-        <button onclick="deleteAnimal(${a.id})">
-        Delete
-        </button>
+                <td>
 
 
-        </td>
+                <button onclick='editAnimal(
+                    ${a.id},
+                    ${JSON.stringify(a.name)},
+                    ${a.numLegs}
+                )'>
+                    Edit
+                </button>
 
-        </tr>
 
-        `;
+                <button onclick="deleteAnimal(${a.id})">
+                    Delete
+                </button>
 
-    });
+
+                </td>
 
 
-    document.getElementById("list").innerHTML = html;
+            </tr>
+
+            `;
+
+
+        });
+
+
+        document.getElementById("list").innerHTML = html;
+
+
+    }catch(error){
+
+        console.log(error);
+
+        alert("Unable to load animals");
+
+    }
 
 }
 
 
-// ADD
+
+// ADD ANIMAL
 async function addAnimal(){
 
 
@@ -93,48 +114,64 @@ async function addAnimal(){
         `${API}/animals`,
         {
 
-        method:"POST",
+            method:"POST",
 
-        headers:{
+            headers:{
 
-            "Content-Type":"application/json",
+                "Content-Type":"application/json",
 
-            Authorization:
-            `Bearer ${token}`
+                Authorization:`Bearer ${token}`
 
-        },
+            },
 
 
-        body:JSON.stringify({
+            body:JSON.stringify({
 
-            name,
-            numLegs:Number(numLegs)
+                name,
 
-        })
+                numLegs:Number(numLegs)
 
-    });
+            })
+
+
+        }
+    );
+
+
+    document.getElementById("name").value="";
+    document.getElementById("legs").value="";
 
 
     loadAnimals();
+
 
 }
 
 
 
+// SHOW UPDATE FORM
 function editAnimal(id,name,numLegs){
 
 
     document.getElementById("editId").value = id;
 
+
     document.getElementById("editName").value = name;
 
+
     document.getElementById("editLegs").value = numLegs;
+
+
+
+    // SHOW UPDATE BOX
+    document.getElementById("updateBox").style.display="block";
 
 
 }
 
 
 
+// UPDATE ANIMAL
 async function updateAnimal(){
 
 
@@ -157,42 +194,58 @@ async function updateAnimal(){
 
         {
 
-        method:"PUT",
+            method:"PUT",
 
-        headers:{
+            headers:{
 
-            "Content-Type":"application/json",
+                "Content-Type":"application/json",
 
-            Authorization:
-            `Bearer ${token}`
+                Authorization:`Bearer ${token}`
 
-        },
+            },
 
 
-        body:JSON.stringify({
+            body:JSON.stringify({
 
-            name,
+                name,
 
-            numLegs:Number(numLegs)
+                numLegs:Number(numLegs)
 
-        })
+            })
 
-    });
+        }
+
+    );
 
 
     const data = await response.json();
 
+
     console.log(data);
+
 
 
     loadAnimals();
 
 
+
+    // HIDE UPDATE FORM AFTER SAVE
+    document.getElementById("updateBox").style.display="none";
+
+
 }
 
 
-// DELETE
+
+// DELETE ANIMAL
 async function deleteAnimal(id){
+
+
+    if(!confirm("Delete this animal?")){
+
+        return;
+
+    }
 
 
     await fetch(
@@ -201,19 +254,21 @@ async function deleteAnimal(id){
 
         {
 
-        method:"DELETE",
+            method:"DELETE",
 
-        headers:{
+            headers:{
 
-            Authorization:
-            `Bearer ${token}`
+                Authorization:`Bearer ${token}`
+
+            }
 
         }
 
-    });
+    );
 
 
     loadAnimals();
+
 
 }
 
@@ -222,9 +277,48 @@ async function deleteAnimal(id){
 // LOGOUT
 function logout(){
 
+
     localStorage.removeItem("token");
 
+
     location.href="login.html";
+
+
+}
+
+
+
+// BACKGROUND
+async function getFoxgirl(){
+
+
+    try{
+
+
+        const response =
+        await fetch(
+        "https://api.nekosia.cat/api/v1/images/foxgirl"
+        );
+
+
+        const data =
+        await response.json();
+
+
+
+        document.body.style.backgroundImage =
+        `url(${data.image.original.url})`;
+
+
+
+    }catch(error){
+
+
+        console.log(error);
+
+
+    }
+
 
 }
 
@@ -233,30 +327,7 @@ function logout(){
 loadAnimals();
 
 
-
-
-
-
-
-
-async function getFoxgirl() {
-
-    try {
-
-        const response = await fetch("https://api.nekosia.cat/api/v1/images/foxgirl");
-        const data = await response.json();
-
-        document.body.style.backgroundImage =
-        `url(${data.image.original.url})`;
-
-    } catch (error) {
-
-        console.log(error);
-
-    }
-
-}
-
 getFoxgirl();
 
-setInterval(getFoxgirl,5000);
+
+setInterval(getFoxgirl,30000);

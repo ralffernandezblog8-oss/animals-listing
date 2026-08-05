@@ -43,9 +43,25 @@ await response.json();
 
 
 
-document.getElementById(
-"message"
-).innerHTML=data.message;
+if(response.ok){
+
+    document.getElementById("message").innerHTML =
+    data.message;
+
+
+    setTimeout(()=>{
+
+        location.href="login.html";
+
+    },1000);
+
+}
+else{
+
+    document.getElementById("message").innerHTML =
+    data.message;
+
+}
 
 
 
