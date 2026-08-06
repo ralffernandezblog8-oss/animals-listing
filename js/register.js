@@ -1,68 +1,90 @@
-const API =
-"https://backend-list-7emy.onrender.com";
+const API = "https://backend-list-7emy.onrender.com";
 
+async function register() {
 
-async function register(){
+    const username =
+    document.getElementById("username").value.trim();
 
+    const email =
+    document.getElementById("email").value.trim();
 
-const username =
-document.getElementById("username").value;
+    const password =
+    document.getElementById("password").value.trim();
 
+    const message =
+    document.getElementById("message");
 
-const password =
-document.getElementById("password").value;
+    if (username === "" || email === "" || password === "") {
 
+        message.innerHTML =
+        "Username, email and password are required.";
 
+        return;
 
-const response =
-await fetch(
-`${API}/auth/register`,
-{
+    }
 
-method:"POST",
+    // Gmail validation
+    const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
 
-headers:{
-"Content-Type":"application/json"
-},
+    if (!gmailPattern.test(email)) {
 
+        message.innerHTML =
+        "Please enter a valid Gmail address.";
 
-body:JSON.stringify({
+        return;
 
-username,
-password
+    }
 
-})
+    try {
 
+        const response = await fetch(
+            `${API}/auth/register`,
+            {
 
-});
+                method: "POST",
 
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
+                body: JSON.stringify({
 
-const data =
-await response.json();
+                    username,
+                    email,
+                    password
 
+                })
 
+            }
+        );
 
-if(response.ok){
+        const data = await response.json();
 
-    document.getElementById("message").innerHTML =
-    data.message;
+        if (response.ok) {
 
+            message.innerHTML =
+            data.message || "Registration successful.";
 
-    setTimeout(()=>{
+            setTimeout(() => {
 
-        location.href="login.html";
+                location.href = "login.html";
 
-    },1000);
+            }, 1000);
 
-}
-else{
+        } else {
 
-    document.getElementById("message").innerHTML =
-    data.message;
+            message.innerHTML =
+            data.message || "Registration failed.";
 
-}
+        }
 
+    } catch (error) {
 
+        console.error(error);
+
+        message.innerHTML =
+        "Unable to connect to server.";
+
+    }
 
 }

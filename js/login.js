@@ -1,71 +1,63 @@
-const API =
-"https://backend-list-7emy.onrender.com";
+const API = "https://backend-list-7emy.onrender.com";
 
+async function login() {
 
-async function login(){
+    const email =
+    document.getElementById("email").value.trim();
 
+    const password =
+    document.getElementById("password").value.trim();
 
-const username =
-document.getElementById("username").value;
+    const message =
+    document.getElementById("message");
 
+    if (email === "" || password === "") {
 
-const password =
-document.getElementById("password").value;
+        message.innerHTML = "Email and password are required.";
+        return;
 
+    }
 
+    try {
 
-const response =
-await fetch(
-`${API}/auth/login`,
-{
+        const response = await fetch(
+            `${API}/auth/login`,
+            {
+                method: "POST",
 
-method:"POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-headers:{
-"Content-Type":"application/json"
-},
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+            }
+        );
 
-body:JSON.stringify({
+        const data = await response.json();
 
-username,
-password
+        if (response.ok) {
 
-})
+            localStorage.setItem("token", data.token);
 
+            location.href = "index.html";
 
-});
+        } else {
 
+            message.innerHTML =
+            data.message || "Login failed.";
 
+        }
 
-const data =
-await response.json();
+    } catch (error) {
 
+        console.error(error);
 
+        message.innerHTML =
+        "Unable to connect to server.";
 
-if(response.ok){
-
-
-localStorage.setItem(
-"token",
-data.token
-);
-
-
-
-location.href="index.html";
-
-
-}
-else{
-
-
-document.getElementById(
-"message"
-).innerHTML=data.message;
-
-
-}
-
-
+    }
 
 }
